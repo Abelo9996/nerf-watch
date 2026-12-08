@@ -265,7 +265,7 @@ Details per agent:
 
 ## Sharing with the regression watch
 
-The [open agent lab regression watch](https://abelo9996.github.io/open-agent-lab/regressions/) collects anonymized findings from many users, so a change that hits many people shows up as many matching reports. To contribute yours:
+The [open agent lab regression watch](https://abelo9996.github.io/rerun-bench/regressions/) collects anonymized findings from many users, so a change that hits many people shows up as many matching reports. To contribute yours:
 
 ```sh
 npx nerf-watch share          # print what would be shared and a prefilled issue link
@@ -278,7 +278,7 @@ npx nerf-watch share --open   # same, and open the link in your browser
 2. Scans every value in the finished payload again for file paths, email addresses, URLs, session ids, long hex or numeric ids, and your user, home directory and host names. If anything matches, it prints nothing and exits with status 2.
 3. Prints the payload exactly as it will appear in the issue, and a link to a new [regression report](https://github.com/Abelo9996/open-agent-lab/issues/new?template=regression-report.yml) on open-agent-lab with the agent, versions, model and JSON already filled in. If the JSON is too long for a link, the link opens the form with the other fields filled in and you paste the JSON from the terminal.
 
-nerf-watch makes no network request in any of this. `--open` launches your browser on the link; without it, nothing happens until you open the link yourself. The issue is public, so read it before you submit. A scheduled job on open-agent-lab validates each report and aggregates the findings per agent, CLI version, model and signal on the site.
+nerf-watch makes no network request in any of this. `--open` launches your browser on the link; without it, nothing happens until you open the link yourself. The issue is public, so read it before you submit. A scheduled job in rerun-bench validates each report and aggregates the findings per agent, CLI version, model and signal on the site.
 
 ## Share card
 
@@ -299,7 +299,7 @@ The output is SVG only, so the package stays free of native image libraries. X a
 
 ## Phantom edits
 
-In a [rerun of 10 tasks 10 times each](https://abelo9996.github.io/open-agent-lab/findings/2026-10-rerun-10x/), 3 of 100 headless runs of Codex CLI 0.160.0 with gpt-6-luna read a file, made no edit, exited 0, and ended with a message saying the change was done, such as "Added `--words` to wc.py." `nerf-watch phantom` looks for the same thing in your own history:
+In a [rerun of 10 tasks 10 times each](https://abelo9996.github.io/rerun-bench/findings/2026-10-rerun-10x/), 3 of 100 headless runs of Codex CLI 0.160.0 with gpt-6-luna read a file, made no edit, exited 0, and ended with a message saying the change was done, such as "Added `--words` to wc.py." `nerf-watch phantom` looks for the same thing in your own history:
 
 ```sh
 npx nerf-watch phantom                       # all local Claude Code and Codex logs
@@ -352,7 +352,7 @@ npx skills add Abelo9996/nerf-watch
 
 - More adapters: OpenCode, Gemini CLI, DeepSeek Harness, pi. Each one is a single file; see [CONTRIBUTING.md](CONTRIBUTING.md).
 - Served-model detection for Codex as its logs start recording it.
-- A public, opt-in regression board: started as the [regression watch](https://abelo9996.github.io/open-agent-lab/regressions/), fed by `nerf-watch share`.
+- A public, opt-in regression board: started as the [regression watch](https://abelo9996.github.io/rerun-bench/regressions/), fed by `nerf-watch share`.
 
 ## Related projects
 

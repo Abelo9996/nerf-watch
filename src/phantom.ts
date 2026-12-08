@@ -15,7 +15,7 @@ import type { ActivityTurn, EditRecord } from "./types.js";
  * a possible edit.
  */
 
-export const FINDINGS_URL = "https://abelo9996.github.io/open-agent-lab/findings/2026-10-rerun-10x/";
+export const FINDINGS_URL = "https://abelo9996.github.io/rerun-bench/findings/2026-10-rerun-10x/";
 
 // ---------------------------------------------------------------------------
 // Shell commands
