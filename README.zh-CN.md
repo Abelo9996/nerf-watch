@@ -170,7 +170,7 @@ token 类和工具错误类检测，只有当变化在至少两个项目内部�
 
 ## 分享到回归观察页
 
-[open agent lab 回归观察页](https://abelo9996.github.io/open-agent-lab/regressions/)会汇总大量用户提交的匿名检测结果，这样一项影响很多人的变化，就会表现为许多条相互吻合的报告。想贡献你自己的结果：
+[open agent lab 回归观察页](https://abelo9996.github.io/rerun-bench/regressions/)会汇总大量用户提交的匿名检测结果，这样一项影响很多人的变化，就会表现为许多条相互吻合的报告。想贡献你自己的结果：
 
 ```sh
 npx nerf-watch share          # print what would be shared and a prefilled issue link
@@ -183,7 +183,7 @@ npx nerf-watch share --open   # same, and open the link in your browser
 2. 再次扫描最终数据中的每一个值，检查是否含有文件路径、邮箱地址、URL、会话 ID、较长的十六进制或数字 ID，以及你的用户名、主目录和主机名。只要有任何匹配，它就什么都不打印，并以状态码 2 退出。
 3. 按照它在 issue 中将会呈现的样子原样打印这份数据，并给出一个链接，指向 open-agent-lab 上新建的[回归报告](https://github.com/Abelo9996/open-agent-lab/issues/new?template=regression-report.yml)，其中智能体、版本、模型和 JSON 都已预先填好。如果 JSON 太长、放不进链接，链接打开的表单会预填其他字段，JSON 需要你从终端里复制粘贴进去。
 
-整个过程中 nerf-watch 不会发起任何网络请求。`--open` 会在浏览器中打开这个链接；不加的话，在你自己打开链接之前什么都不会发生。issue 是公开的，提交之前请先读一遍。open-agent-lab 上有一个定时任务会校验每份报告，并在网站上按智能体、CLI 版本、模型和信号对检测结果进行汇总。
+整个过程中 nerf-watch 不会发起任何网络请求。`--open` 会在浏览器中打开这个链接；不加的话，在你自己打开链接之前什么都不会发生。issue 是公开的，提交之前请先读一遍。rerun-bench 上有一个定时任务会校验每份报告，并在网站上按智能体、CLI 版本、模型和信号对检测结果进行汇总。
 
 ## 分享卡片
 
@@ -204,7 +204,7 @@ npx nerf-watch card --since 30d --out card.svg   # same options as check
 
 ## 幻影修改（phantom edits）
 
-在[一次 10 个任务、每个重跑 10 次的实验](https://abelo9996.github.io/open-agent-lab/findings/2026-10-rerun-10x/)中，Codex CLI 0.160.0 搭配 gpt-6-luna 的 100 次无界面运行里，有 3 次读了文件、没有做任何修改、以状态码 0 退出，最后一条消息却说改动已经完成，例如 "Added `--words` to wc.py."。`nerf-watch phantom` 会在你自己的历史记录里找同样的情况：
+在[一次 10 个任务、每个重跑 10 次的实验](https://abelo9996.github.io/rerun-bench/findings/2026-10-rerun-10x/)中，Codex CLI 0.160.0 搭配 gpt-6-luna 的 100 次无界面运行里，有 3 次读了文件、没有做任何修改、以状态码 0 退出，最后一条消息却说改动已经完成，例如 "Added `--words` to wc.py."。`nerf-watch phantom` 会在你自己的历史记录里找同样的情况：
 
 ```sh
 npx nerf-watch phantom                       # all local Claude Code and Codex logs
@@ -257,7 +257,7 @@ npx skills add Abelo9996/nerf-watch
 
 - 更多适配器：OpenCode、Gemini CLI、DeepSeek Harness、pi。每个适配器只是一个文件，参见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 - 等 Codex 的日志开始记录实际服务的模型后，为 Codex 加上实际模型检测。
-- 一个公开、自愿参与（opt-in）的回归看板：已经以[回归观察页](https://abelo9996.github.io/open-agent-lab/regressions/)的形式上线，数据来自 `nerf-watch share`。
+- 一个公开、自愿参与（opt-in）的回归看板：已经以[回归观察页](https://abelo9996.github.io/rerun-bench/regressions/)的形式上线，数据来自 `nerf-watch share`。
 
 ## 相关项目
 
