@@ -202,6 +202,16 @@ export function formatProof(report: ProofReport): string {
           "Most of it is usually served from the prompt cache, which is cheaper than fresh input. Your own logs, before vs after.",
     ),
   );
+  for (const row of report.rows) {
+    if (!row.ready) continue;
+    const { beforeSamples, afterSamples } = row.perTurn;
+    if (beforeSamples < PROOF_MIN.warmTurns || afterSamples < PROOF_MIN.warmTurns) {
+      lines.push(
+        `${row.agent} / ${row.model}: ${beforeSamples} warm turns before, ${afterSamples} after. ` +
+          `Per-turn and cache-hit comparisons need ${PROOF_MIN.warmTurns} on each side.`,
+      );
+    }
+  }
   const small = report.rows.filter((r) => r.ready && r.startup.before !== null && r.startup.after !== null && Math.abs(r.startup.after - r.startup.before) / Math.max(1, r.startup.before) < 0.05);
   if (small.length === report.rows.filter((r) => r.ready).length) lines.push("", "The change in startup overhead is small so far. Keep using the agent and run proof again later.");
   return lines.join("\n");

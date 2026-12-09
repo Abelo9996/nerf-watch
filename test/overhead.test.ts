@@ -193,6 +193,23 @@ describe("proof", () => {
     expect(withShare(null)).toMatch(/\s-$/m);
   });
 
+  it("explains a missing warm median for a model with enough startup sessions", () => {
+    const fix = Date.UTC(2026, 9, 10);
+    const turns: Turn[] = [];
+    for (const [side, count] of [[-1, 20], [1, 19]]) {
+      for (let i = 0; i < 3; i++) {
+        turns.push(turn({ sessionKey: `${side}:${i}`, timestamp: fix + side * DAY, firstInSession: true }));
+      }
+      for (let i = 0; i < count; i++) {
+        turns.push(turn({ sessionKey: `${side}:${i % 3}`, timestamp: fix + side * DAY + i + 1 }));
+      }
+    }
+    const report = buildProof(dataset(turns), fix);
+    expect(report.tooFew).toBe(false);
+    expect(formatProof(report)).toContain("20 warm turns before, 19 after");
+    expect(formatProof(report)).toContain("need 20 on each side");
+  });
+
   it("is honest when there are too few sessions after the fix", () => {
     const fix = Date.UTC(2026, 9, 10);
     const turns: Turn[] = [];
