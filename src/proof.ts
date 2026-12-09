@@ -191,14 +191,14 @@ export function formatProof(report: ProofReport): string {
       cell(r.startup, fmtTokens),
       cell(r.perTurn, fmtTokens),
       cell(r.cacheHit, (v) => fmtPct(v)),
-      r.requestShare !== null ? `${r.requestShare >= 0 ? "-" : "+"}${(Math.abs(r.requestShare) * 100).toFixed(1)}%` : "-",
+      fmtPct(r.requestShare),
     ]);
   lines.push(table(["agent", "model", "startup", "per turn", "cache hit", "saved per request"], rows, ["l", "l", "l", "l", "l", "r"]));
   lines.push("");
   lines.push(
     dim(
       "startup and per turn are median prompt tokens (lower is better); cache hit is the cached share of prompt tokens (higher is better). " +
-        "saved per request is the startup change as a share of a typical warm request, since the startup context rides along on every request. " +
+        "saved per request is the startup reduction as a share of a typical warm request (negative when startup grows), since the startup context rides along on every request. " +
           "Most of it is usually served from the prompt cache, which is cheaper than fresh input. Your own logs, before vs after.",
     ),
   );

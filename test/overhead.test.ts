@@ -185,6 +185,12 @@ describe("proof", () => {
     expect(row.requestShare).not.toBeNull();
     expect(row.requestShare!).toBeCloseTo(22000 / 40000, 5);
     expect(formatProof(report)).toContain("Before vs after the fix");
+    expect(formatProof(report)).toMatch(/\s55\.0%$/m);
+    const withShare = (requestShare: number | null) =>
+      formatProof({ ...report, rows: [{ ...row, requestShare }] });
+    expect(withShare(-0.00746)).toMatch(/\s-0\.7%$/m);
+    expect(withShare(0)).toMatch(/\s0\.0%$/m);
+    expect(withShare(null)).toMatch(/\s-$/m);
   });
 
   it("is honest when there are too few sessions after the fix", () => {
