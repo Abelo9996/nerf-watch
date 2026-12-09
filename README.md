@@ -6,6 +6,9 @@ English | [简体中文](README.zh-CN.md)
 
 ![nerf-watch check run on synthetic Claude Code logs, flagging a silent model swap from claude-opus-5 to claude-sonnet-5, a cache-write jump and a cache hit rate collapse after a CLI update](docs/demo.gif)
 
+To reproduce these warnings, follow the [recording script](docs/demo.tape) and its [synthetic log generator](scripts/make-demo-data.mjs).
+
+
 See what loads into every Claude Code session before you type, cut the parts you never use in one command, and prove it from your own logs.
 
 Every request carries the context loaded before you type: the system prompt, your CLAUDE.md / AGENTS.md, MCP tool schemas, the listing of every skill and subagent, plugins, and context that hooks inject at session start. Install a few plugins and it grows quietly, and most of it is skills and agents you never call. How much that costs you depends on how you work: in short sessions it is most of every request, in long ones a smaller share (nerf-watch shows both from your logs, and most of it is usually served from the prompt cache, which is cheaper than fresh input). nerf-watch attributes it to real sources straight from your logs (free, no config edited), applies reversible fixes you choose, and then compares your sessions before and after so you can see it worked. Everything runs locally. Nothing is uploaded.

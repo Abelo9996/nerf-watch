@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Documentation
+
+- Linked the README recording to the script and synthetic logs that reproduce its warnings.
+
 ### Fixed
 
 - The proof table now reports negative savings when startup token use increases and positive savings when it decreases.
