@@ -4,9 +4,23 @@
 
 [![ci](https://github.com/Abelo9996/nerf-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/Abelo9996/nerf-watch/actions/workflows/ci.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![nerf-watch check run on synthetic Claude Code logs, flagging a silent model swap from claude-opus-5 to claude-sonnet-5, a cache-write jump and a cache hit rate collapse after a CLI update](docs/demo.gif)
-
 当你的编程智能体悄悄变差或变贵时，第一时间知道。
+
+![合成 Claude 日志的终端录屏，显示模型切换、缓存写入量增加和命中率下降](docs/demo.gif)
+
+<details>
+<summary>查看动画中的三项检测结果</summary>
+
+这次检查读取了 1,280 条合成的 Claude 响应，发现两项告警和一项警告。
+
+- **模型切换。** 会话请求的是 Opus，其中 120 条响应（9.4%）来自 Sonnet。
+- **缓存写入。** 每次调用创建缓存的 token 数中位数从 926 升至 3,037。
+- **缓存命中。** 命中率从 97.8% 降至 80.2%。
+
+</details>
+
+查看[录制脚本](docs/demo.tape)和[合成日志生成器](scripts/make-demo-data.mjs)。
+
 
 nerf-watch 读取 Claude Code 和 Codex 本来就会写在你本机上的会话日志，找出那些不是你自己做的改动：实际回答的模型和你选的不一样、推理强度（reasoning effort）被调低、上下文窗口变小、CLI 更新后每轮的缓存写入量暴涨、缓存命中率断崖式下跌，或者工具调用的失败率变高。所有分析都在本地完成，不上传任何数据。
 
@@ -55,7 +69,7 @@ codex plugin add nerf-watch@open-agent-lab
 
 ## 示例
 
-下面是 `nerf-watch check` 在 `scripts/make-demo-data.mjs` 生成的合成日志上的输出（不含任何真实数据）：
+上方动画只检查 Claude。下面的示例同时检查同一组合成数据中的 Claude 和 Codex 会话。
 
 ```text
 Read 2,000 model responses from 56 session files (claude 1,280, codex 720), 2026-08-23 to 2026-10-02.
