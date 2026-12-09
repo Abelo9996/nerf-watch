@@ -210,6 +210,18 @@ describe("proof", () => {
     expect(formatProof(report)).toContain("need 20 on each side");
   });
 
+  it("shows which model lacks a pre-fix baseline even beside a comparable model", () => {
+    const fix = Date.UTC(2026, 9, 10);
+    const examples = (model: string, side: number) => [0, 1, 2].map(i =>
+      turn({ servedModel: model, sessionKey: `${model}-${side}-${i}`, timestamp: fix + side * DAY, firstInSession: true }));
+    const afterOnly = examples("new-model", 1);
+    for (const turns of [afterOnly, [...afterOnly, ...examples("steady", -1), ...examples("steady", 1)]]) {
+      const text = formatProof(buildProof(dataset(turns), fix));
+      expect(text).toContain("new-model: 0 sessions before, 3 after");
+      expect(text).toContain("Include pre-fix logs");
+    }
+  });
+
   it("is honest when there are too few sessions after the fix", () => {
     const fix = Date.UTC(2026, 9, 10);
     const turns: Turn[] = [];

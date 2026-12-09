@@ -173,14 +173,17 @@ function cell(m: ProofMetric, fmt: (n: number) => string): string {
 export function formatProof(report: ProofReport): string {
   const lines: string[] = [bold(`Before vs after the fix on ${report.fixDate}`)];
   lines.push("");
+  const pending = report.rows.filter(row => !row.ready).map(row => {
+    const {beforeSamples, afterSamples} = row.startup;
+    const need = PROOF_MIN.startupSessions;
+    const advice = beforeSamples < need
+      ? `Include pre-fix logs for this model (need ${need} sessions on each side).`
+      : `Collect ${need - afterSamples} more post-fix session${need - afterSamples === 1 ? "" : "s"} for this model.`;
+    return `${row.agent} / ${row.model}: ${beforeSamples} sessions before, ${afterSamples} after. ${advice}`;
+  });
   if (report.tooFew) {
-    const need = sessionsStillNeeded(report);
-    const have = report.best ? `${report.best.beforeSessions} before and ${report.best.afterSessions} after` : "0";
-    lines.push(
-      `Not enough sessions on both sides of the fix yet to compare (need at least ${PROOF_MIN.startupSessions} on each side; ` +
-        `the best model has ${have}).`,
-    );
-    lines.push(need > 0 ? `Come back after about ${need} more session${need === 1 ? "" : "s"} since the fix.` : "Come back after a few more sessions since the fix.");
+    lines.push(`Not enough sessions on both sides of the fix yet to compare (need at least ${PROOF_MIN.startupSessions} on each side).`);
+    lines.push(...(pending.length ? pending : ["Check that the log roots contain sessions from before and after the fix."]));
     return lines.join("\n");
   }
   const rows = report.rows
@@ -212,6 +215,7 @@ export function formatProof(report: ProofReport): string {
       );
     }
   }
+  lines.push(...pending);
   const small = report.rows.filter((r) => r.ready && r.startup.before !== null && r.startup.after !== null && Math.abs(r.startup.after - r.startup.before) / Math.max(1, r.startup.before) < 0.05);
   if (small.length === report.rows.filter((r) => r.ready).length) lines.push("", "The change in startup overhead is small so far. Keep using the agent and run proof again later.");
   return lines.join("\n");
