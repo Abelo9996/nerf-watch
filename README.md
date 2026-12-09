@@ -4,12 +4,22 @@ English | [简体中文](README.zh-CN.md)
 
 [![ci](https://github.com/Abelo9996/nerf-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/Abelo9996/nerf-watch/actions/workflows/ci.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+See what loads into every Claude Code session before you type, cut the parts you never use in one command, and prove it from your own logs.
+
 ![nerf-watch check run on synthetic Claude Code logs, flagging a silent model swap from claude-opus-5 to claude-sonnet-5, a cache-write jump and a cache hit rate collapse after a CLI update](docs/demo.gif)
 
+<details>
+<summary>Read the three findings in the recording</summary>
+
+The check reads 1,280 synthetic Claude responses and reports two alerts and one warning.
+
+- **Model swap.** 120 responses (9.4%) came from Sonnet when the session requested Opus.
+- **Cache writes.** Median cache creation rose from 926 to 3,037 tokens per call.
+- **Cache hits.** The hit rate fell from 97.8% to 80.2%.
+
+</details>
+
 To reproduce these warnings, follow the [recording script](docs/demo.tape) and its [synthetic log generator](scripts/make-demo-data.mjs).
-
-
-See what loads into every Claude Code session before you type, cut the parts you never use in one command, and prove it from your own logs.
 
 Every request carries the context loaded before you type: the system prompt, your CLAUDE.md / AGENTS.md, MCP tool schemas, the listing of every skill and subagent, plugins, and context that hooks inject at session start. Install a few plugins and it grows quietly, and most of it is skills and agents you never call. How much that costs you depends on how you work: in short sessions it is most of every request, in long ones a smaller share (nerf-watch shows both from your logs, and most of it is usually served from the prompt cache, which is cheaper than fresh input). nerf-watch attributes it to real sources straight from your logs (free, no config edited), applies reversible fixes you choose, and then compares your sessions before and after so you can see it worked. Everything runs locally. Nothing is uploaded.
 
@@ -112,7 +122,7 @@ This adds the nerf-watch skill to Codex, so asking "did Codex get worse after th
 
 ## Example
 
-Output from `nerf-watch check` on the synthetic logs in `scripts/make-demo-data.mjs` (no real data):
+The recording above filters to Claude. This example includes both Claude and Codex sessions from the same synthetic fixture.
 
 ```text
 Read 2,000 model responses from 56 session files (claude 1,280, codex 720), 2026-08-23 to 2026-10-02.
