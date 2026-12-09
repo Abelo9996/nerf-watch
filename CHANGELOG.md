@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The proof table now reports negative savings when startup token use increases and positive savings when it decreases.
+
 ## [0.5.1] - 2026-11-04
 
 ### Fixed
