@@ -54,7 +54,8 @@ describe("cli end to end on synthetic logs", () => {
     const baseline = run(args);
     expect(baseline.code).toBe(0);
     expect(JSON.parse(baseline.out).startup.calibratedTotal).toBe(200);
-    const filtered = run([...args, "--since", "2030-01-01"]);
+    // The file was written after the cutoff, but its first response predates it.
+    const filtered = run([...args, "--since", "2026-10-15"]);
     expect(filtered.code).toBe(0);
     expect(JSON.parse(filtered.out).startup).toBeNull();
   });
