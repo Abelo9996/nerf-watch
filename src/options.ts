@@ -5,7 +5,7 @@ export class UsageError extends Error {}
 /** Accepts YYYY-MM-DD, any ISO timestamp, or a relative span like 12h, 7d, 4w. */
 export function parseSince(v: string | undefined, now = Date.now()): number | undefined {
   if (v === undefined || v === "") return undefined;
-  const text = v.trim();
+  const text = String(v).trim();
   const rel = /^(\d+)\s*([hdw])$/i.exec(text);
   const ms = { h: 3_600_000, d: 86_400_000, w: 604_800_000 };
   const t = rel ? now - Number(rel[1]) * ms[rel[2].toLowerCase() as keyof typeof ms] : Date.parse(text);

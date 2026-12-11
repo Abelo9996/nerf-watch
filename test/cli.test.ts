@@ -181,12 +181,18 @@ describe("cli end to end on synthetic logs", () => {
     expect(r.out).toContain("--root claude=DIR");
     expect(run(["check", "--agent", "nope"]).code).toBe(2);
     expect(run(["scan", "--since", "whenever"]).code).toBe(2);
-    expect(run(["scan", "--since", "2026-02-30"]).code).toBe(2);
-    expect(run(["scan", "--since", "99999999999999999999w"]).code).toBe(2);
     expect(run(["frobnicate"]).code).toBe(2);
     const help = run(["--help"]).out;
     expect(help).toContain("check");
     expect(help).toMatch(/^nerf-watch\b/m);
+  });
+
+  it("validates date bounds while preserving numeric CLI dates", () => {
+    const empty = tmp();
+    const inputs = ["--root", `claude=${empty}`, "--root", `codex=${empty}`];
+    expect(run(["scan", "--since", "2026-02-30", ...inputs]).code).toBe(2);
+    expect(run(["scan", "--since", "99999999999999999999w", ...inputs]).code).toBe(2);
+    expect(run(["scan", "--since", "7", ...inputs]).code).toBe(0);
   });
 
   it("reads CLAUDE_CONFIG_DIR and CODEX_HOME", () => {
