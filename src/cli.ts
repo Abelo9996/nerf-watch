@@ -30,10 +30,15 @@ interface Common {
   json?: boolean;
 }
 
-async function load(o: Common) {
+function logScope(o: Common) {
   const roots = parseRoots(o.root);
-  // --root claude=DIR means "read these Claude Code logs", not "these plus every other agent's defaults".
+  // A root selects that agent unless the caller names agents explicitly.
   const agents = parseAgents(o.agent) ?? (roots ? Object.keys(roots) : undefined);
+  return { roots, agents };
+}
+
+async function load(o: Common) {
+  const { roots, agents } = logScope(o);
   return loadDataset({ since: parseSince(o.since), agents, roots, onProgress: logProgress() });
 }
 
@@ -45,11 +50,10 @@ async function load(o: Common) {
  * token split (a few numbers) ever reaches a finding or the share payload.
  */
 async function startupSamples(o: Common): Promise<StartupSample[]> {
-  const agents = parseAgents(o.agent);
+  const { roots, agents } = logScope(o);
   if (agents && !agents.includes("claude")) return [];
   const cfg = configEnv({ cwd: process.cwd() });
-  const roots = parseRoots(o.root)?.claude;
-  return readStartupSamples({ roots, home: cfg.home, since: parseSince(o.since), limit: 80 }).catch(() => []);
+  return readStartupSamples({ roots: roots?.claude, home: cfg.home, since: parseSince(o.since), limit: 80 }).catch(() => []);
 }
 
 /** A stderr progress line for slow log reads. Only on a TTY, throttled, cleared when done. */
@@ -306,7 +310,7 @@ interface OverheadOpts extends Common {
  */
 async function overhead(o: OverheadOpts): Promise<void> {
   const recentDays = parsePositiveInt("--recent-days", o.recentDays);
-  const agents = parseAgents(o.agent);
+  const { agents } = logScope(o);
   if (o.measure && agents && !agents.includes("claude")) {
     const message = "Measured attribution uses Claude Code. Run `nerf-watch overhead --agent codex` for Codex log usage and config estimates.";
     if (o.json) console.log(JSON.stringify({ error: "unsupported", message }));
