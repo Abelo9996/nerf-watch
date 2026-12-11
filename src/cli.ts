@@ -327,7 +327,8 @@ async function overhead(o: OverheadOpts): Promise<void> {
 
   // Split the startup trend (older vs recent) into Claude Code's base prompt and
   // your add-ons, using the same recent-window cutoff logOverhead uses.
-  const now = ds.turns.length ? Math.max(...ds.turns.map((t) => t.timestamp)) : Date.now();
+  // loadDataset returns turns sorted by timestamp, as logOverhead expects.
+  const now = ds.turns.at(-1)?.timestamp ?? Date.now();
   const cut = now - recentDays * DAY_MS;
   const claudeTrend = logs.find((l) => l.agent === "claude" && l.trend);
   const trendSplit =
