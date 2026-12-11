@@ -43,6 +43,22 @@ describe("cli end to end on synthetic logs", () => {
     });
   });
 
+  it("keeps startup attribution inside the selected time window", () => {
+    const root = tmp();
+    writeLines(join(root, "startup.jsonl"), [
+      { type: "attachment", attachment: { type: "skill_listing", content: "Review this fixture." } },
+      { type: "assistant", timestamp: "2026-10-01T12:00:00Z",
+        message: { model: "claude-sonnet-5", usage: { input_tokens: 200, output_tokens: 10 } } },
+    ]);
+    const args = ["overhead", "--json", "--root", `claude=${root}`];
+    const baseline = run(args);
+    expect(baseline.code).toBe(0);
+    expect(JSON.parse(baseline.out).startup.calibratedTotal).toBe(200);
+    const filtered = run([...args, "--since", "2030-01-01"]);
+    expect(filtered.code).toBe(0);
+    expect(JSON.parse(filtered.out).startup).toBeNull();
+  });
+
   it("does not offer Claude measurement to a Codex-only overhead call", () => {
     const r = run(["overhead", "--agent", "codex", ...roots]);
     expect(r.code).toBe(0);

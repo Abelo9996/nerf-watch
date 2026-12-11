@@ -321,8 +321,7 @@ async function overhead(o: OverheadOpts): Promise<void> {
 
   // Free, log-based attribution of the real interactive startup (Claude only).
   const wantClaude = !agents || agents.includes("claude");
-  const roots = parseRoots(o.root)?.claude;
-  const samples = wantClaude ? await readStartupSamples({ roots, home: cfg.home, limit: 80 }).catch(() => []) : [];
+  const samples = await startupSamples(o);
   const startup = aggregateStartup(samples);
 
   // Split the startup trend (older vs recent) into Claude Code's base prompt and
