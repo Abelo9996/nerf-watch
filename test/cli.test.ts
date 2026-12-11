@@ -34,6 +34,14 @@ describe("cli end to end on synthetic logs", () => {
     expect(r.out).toMatch(/codex\s+0\.141\.0\s+gpt-5\.5/);
   });
 
+  it("gives Codex users a runnable fallback when measurement is unsupported", () => {
+    const r = run(["overhead", "--measure", "--agent", "codex", "--json", ...roots]);
+    expect(JSON.parse(r.out)).toMatchObject({
+      error: "unsupported",
+      message: expect.stringContaining("nerf-watch overhead --agent codex"),
+    });
+  });
+
   it("does not offer Claude measurement to a Codex-only overhead call", () => {
     const r = run(["overhead", "--agent", "codex", ...roots]);
     expect(r.code).toBe(0);
