@@ -191,6 +191,8 @@ describe("cli end to end on synthetic logs", () => {
     const empty = tmp();
     const inputs = ["--root", `claude=${empty}`, "--root", `codex=${empty}`];
     expect(run(["scan", "--since", "2026-02-30", ...inputs]).code).toBe(2);
+    expect(run(["scan", "--since", "2026-02-30T12:00:00Z", ...inputs]).code).toBe(2);
+    expect(run(["scan", "--since", "2026-09-20T00:30:00+02:00", ...inputs]).code).toBe(0);
     expect(run(["scan", "--since", "99999999999999999999w", ...inputs]).code).toBe(2);
     expect(run(["scan", "--since", "7", ...inputs]).code).toBe(0);
   });

@@ -9,9 +9,10 @@ export function parseSince(v: string | undefined, now = Date.now()): number | un
   const rel = /^(\d+)\s*([hdw])$/i.exec(text);
   const ms = { h: 3_600_000, d: 86_400_000, w: 604_800_000 };
   const t = rel ? now - Number(rel[1]) * ms[rel[2].toLowerCase() as keyof typeof ms] : Date.parse(text);
-  const date = new Date(t);
-  if (Number.isNaN(date.getTime()) ||
-      (/^\d{4}-\d{2}-\d{2}$/.test(text) && date.toISOString().slice(0, 10) !== text)) {
+  const isoDay = /^(\d{4}-\d{2}-\d{2})(?:T|$)/i.exec(text)?.[1];
+  const utcDay = isoDay ? new Date(`${isoDay}T00:00:00Z`) : undefined;
+  const invalidDay = utcDay && (Number.isNaN(utcDay.getTime()) || utcDay.toISOString().slice(0, 10) !== isoDay);
+  if (Number.isNaN(new Date(t).getTime()) || invalidDay) {
     throw new UsageError(`--since: cannot parse "${v}". Use YYYY-MM-DD or a span like 7d, 2w, 12h.`);
   }
   return t;
