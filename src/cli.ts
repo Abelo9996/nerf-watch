@@ -310,7 +310,8 @@ async function overhead(o: OverheadOpts): Promise<void> {
   if (o.measure && agents && !agents.includes("claude")) {
     const message = "Measured attribution uses Claude Code. Run `nerf-watch overhead --agent codex` for Codex log usage and config estimates.";
     if (o.json) console.log(JSON.stringify({ error: "unsupported", message }));
-    else console.log(message);
+    else console.error(message);
+    process.exitCode = 2;
     return;
   }
   const ds = await load(o);

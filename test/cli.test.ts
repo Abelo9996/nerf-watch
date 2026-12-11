@@ -36,6 +36,7 @@ describe("cli end to end on synthetic logs", () => {
 
   it("gives Codex users a runnable fallback when measurement is unsupported", () => {
     const r = run(["overhead", "--measure", "--agent", "codex", "--json", ...roots]);
+    expect(r.code).toBe(2);
     expect(JSON.parse(r.out)).toMatchObject({
       error: "unsupported",
       message: expect.stringContaining("nerf-watch overhead --agent codex"),
