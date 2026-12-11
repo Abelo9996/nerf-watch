@@ -280,7 +280,9 @@ export async function readStartupSamples(opts: ReadStartupOptions = {}): Promise
   for (const c of candidates) {
     if (out.length >= limit) break;
     const s = await parseStartupFile(c.f, home);
-    if (s && (opts.includeScripted || !isScriptedEntrypoint(s.entrypoint))) out.push(s);
+    if (!s) continue;
+    if (opts.since !== undefined && s.timestamp < opts.since) continue;
+    if (opts.includeScripted || !isScriptedEntrypoint(s.entrypoint)) out.push(s);
   }
   return out;
 }
