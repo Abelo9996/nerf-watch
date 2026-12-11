@@ -275,3 +275,14 @@ describe("phantom", () => {
     expect(run(["--help"]).out).toContain("phantom");
   });
 });
+
+
+it("scopes fix recommendations to Codex when only a Codex root is supplied", () => {
+  const home = tmp();
+  const demo = writeDemo(join(home, ".claude"));
+  const claude = run(["fix", "--json", "--days", "365", "--root", `claude=${demo.claudeRoot}`], { HOME: home, USERPROFILE: home });
+  expect(JSON.parse(claude.out).window.sessionsScanned).toBeGreaterThan(0);
+  const codex = run(["fix", "--json", "--days", "365", ...roots.slice(2)], { HOME: home, USERPROFILE: home, CLAUDE_CONFIG_DIR: join(demo.claudeRoot, "..") });
+  expect(codex.code).toBe(0);
+  expect(JSON.parse(codex.out).window.sessionsScanned).toBe(0);
+});

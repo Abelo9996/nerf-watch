@@ -453,7 +453,8 @@ const DAY_MS = 86_400_000;
  * writes only the items named with --item (or, interactively, the ones ticked).
  */
 async function fix(o: FixOpts): Promise<void> {
-  const agents = parseAgents(o.agent);
+  const roots = parseRoots(o.root);
+  const agents = parseAgents(o.agent) ?? (roots ? Object.keys(roots) : undefined);
   const days = parsePositiveInt("--days", o.days);
   const threshold = Number(o.threshold);
   if (!Number.isInteger(threshold) || threshold < 0) throw new UsageError(`--threshold must be a whole number, 0 or more, got "${o.threshold}"`);
@@ -462,10 +463,9 @@ async function fix(o: FixOpts): Promise<void> {
 
   // Usage over the window and the real startup total, both from the logs (Claude only).
   const wantClaude = !agents || agents.includes("claude");
-  const roots = parseRoots(o.root)?.claude;
   const since = Date.now() - days * DAY_MS;
-  const usage = wantClaude ? await countUsage({ roots, home: cfg.home, since }).catch(() => null) : null;
-  const samples = wantClaude ? await readStartupSamples({ roots, home: cfg.home }).catch(() => []) : [];
+  const usage = wantClaude ? await countUsage({ roots: roots?.claude, home: cfg.home, since }).catch(() => null) : null;
+  const samples = wantClaude ? await readStartupSamples({ roots: roots?.claude, home: cfg.home, since }).catch(() => []) : [];
   const startup = aggregateStartup(samples);
 
   const items = buildFixItems(cfg, sources, { usage, threshold, startup });
