@@ -307,6 +307,12 @@ interface OverheadOpts extends Common {
 async function overhead(o: OverheadOpts): Promise<void> {
   const recentDays = parsePositiveInt("--recent-days", o.recentDays);
   const agents = parseAgents(o.agent);
+  if (o.measure && agents && !agents.includes("claude")) {
+    const message = "Measured attribution uses Claude Code. Run `nerf-watch overhead --agent codex` for Codex log usage and config estimates.";
+    if (o.json) console.log(JSON.stringify({ error: "unsupported", message }));
+    else console.log(message);
+    return;
+  }
   const ds = await load(o);
   const logs = logOverhead(ds, { recentDays });
   const cfg = configEnv({ cwd: process.cwd() });
@@ -363,12 +369,6 @@ async function overhead(o: OverheadOpts): Promise<void> {
   }
 
   // Measured attribution. Claude only.
-  if (agents && !agents.includes("claude")) {
-    const msg = "Measured attribution runs through the Claude Code CLI only. For Codex, use the config and log evidence above.";
-    if (o.json) console.log(JSON.stringify({ error: "unsupported", message: msg }));
-    else console.log(msg);
-    return;
-  }
   const repeats = parsePositiveInt("--repeats", o.repeats);
   const { profiles, cleanup } = planClaudeAblation(cfg);
   const totalRuns = profiles.length * repeats;
