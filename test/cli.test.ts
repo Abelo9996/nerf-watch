@@ -181,6 +181,8 @@ describe("cli end to end on synthetic logs", () => {
     expect(r.out).toContain("--root claude=DIR");
     expect(run(["check", "--agent", "nope"]).code).toBe(2);
     expect(run(["scan", "--since", "whenever"]).code).toBe(2);
+    expect(run(["scan", "--since", "2026-02-30"]).code).toBe(2);
+    expect(run(["scan", "--since", "99999999999999999999w"]).code).toBe(2);
     expect(run(["frobnicate"]).code).toBe(2);
     const help = run(["--help"]).out;
     expect(help).toContain("check");
