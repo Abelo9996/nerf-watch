@@ -43,6 +43,12 @@ describe("cli end to end on synthetic logs", () => {
     });
   });
 
+  it("uses a Codex-only scope when the root is the only agent selector", () => {
+    const r = run(["overhead", "--measure", "--json", ...roots.slice(2)]);
+    expect(r.code).toBe(2);
+    expect(JSON.parse(r.out)).toMatchObject({error: "unsupported"});
+  });
+
   it("keeps startup attribution inside the selected time window", () => {
     const root = tmp();
     writeLines(join(root, "startup.jsonl"), [
