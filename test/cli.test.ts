@@ -34,6 +34,13 @@ describe("cli end to end on synthetic logs", () => {
     expect(r.out).toMatch(/codex\s+0\.141\.0\s+gpt-5\.5/);
   });
 
+  it("does not offer Claude measurement to a Codex-only overhead call", () => {
+    const r = run(["overhead", "--agent", "codex", ...roots]);
+    expect(r.code).toBe(0);
+    expect(r.out).toContain("observed Codex log usage");
+    expect(r.out).not.toContain("overhead --measure");
+  });
+
   it("scan --json is valid JSON", () => {
     const r = run(["scan", "--json", ...roots]);
     const j = JSON.parse(r.out);

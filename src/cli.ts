@@ -349,12 +349,16 @@ async function overhead(o: OverheadOpts): Promise<void> {
     if (!startup) {
       console.log(
         dim(
-          "No startup attachments in recent sessions (older Claude Code versions did not record them), so the attribution above is from config estimates only.",
+          wantClaude
+            ? "No startup attachments in recent Claude Code sessions. Log usage and config estimates are shown separately above."
+            : "Codex does not provide Claude Code startup attachments. Use the observed Codex log usage and the separate config estimates above.",
         ),
       );
       console.log("");
     }
-    console.log(dim("The startup attribution is from your logs (free, interactive sessions). To cross-check with real ablation runs: nerf-watch overhead --measure --yes"));
+    if (wantClaude) {
+      console.log(dim("To plan a Claude Code ablation and see its estimated cost: nerf-watch overhead --measure"));
+    }
     return;
   }
 
